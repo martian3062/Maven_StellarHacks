@@ -1,0 +1,8 @@
+node_modules/
+.maven/
+runs/
+*.db
+*.db-*
+.env
+.env.*
+.nodeterm/

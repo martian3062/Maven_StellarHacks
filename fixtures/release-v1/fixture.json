@@ -1,0 +1,6 @@
+{
+  "id": "release-v1",
+  "description": "Synthetic internal release updates with outdated estimates and a later decision. Not real data.",
+  "templateRevision": "extract-status-v1",
+  "itemIds": ["T1", "T2", "T3", "T4"]
+}

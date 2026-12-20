@@ -1,0 +1,37 @@
+{
+  "_note": "Deterministic outputs for the mock generation routes. Labeled mock in every manifest.",
+  "repair": {
+    "description": "T3 primary returns valid JSON quoting an outdated estimate; repair route fixes it.",
+    "primary": {
+      "T1": "{\"id\":\"T1\",\"status\":\"shipped\",\"evidence\":\"Final status — shipped.\"}",
+      "T2": "{\"id\":\"T2\",\"status\":\"scheduled\",\"evidence\":\"Final status — scheduled.\"}",
+      "T3": "{\"id\":\"T3\",\"status\":\"shipped\",\"evidence\":\"Expected to ship today.\"}",
+      "T4": "{\"id\":\"T4\",\"status\":\"pending\",\"evidence\":\"Final status — pending.\"}"
+    },
+    "repair": {
+      "T3": "{\"id\":\"T3\",\"status\":\"blocked\",\"evidence\":\"Final status — blocked.\"}"
+    }
+  },
+  "happy": {
+    "description": "All records accepted on the primary route, including a short last item.",
+    "primary": {
+      "T1": "{\"id\":\"T1\",\"status\":\"shipped\",\"evidence\":\"Final status — shipped.\"}",
+      "T2": "{\"id\":\"T2\",\"status\":\"scheduled\",\"evidence\":\"Final status — scheduled.\"}",
+      "T3": "{\"id\":\"T3\",\"status\":\"blocked\",\"evidence\":\"Final status — blocked.\"}",
+      "T4": "{\"id\":\"T4\",\"status\":\"pending\",\"evidence\":\"Final status — pending.\"}"
+    },
+    "repair": {}
+  },
+  "junk": {
+    "description": "T3 fails on both routes; the job ends with partial results and no voucher for either bad attempt.",
+    "primary": {
+      "T1": "{\"id\":\"T1\",\"status\":\"shipped\",\"evidence\":\"Final status — shipped.\"}",
+      "T2": "{\"id\":\"T2\",\"status\":\"scheduled\",\"evidence\":\"Final status — scheduled.\"}",
+      "T3": "{\"id\":\"T3\",\"status\":\"shipped\",\"evidence\":\"Expected to ship today.\"}",
+      "T4": "{\"id\":\"T4\",\"status\":\"pending\",\"evidence\":\"Final status — pending.\"}"
+    },
+    "repair": {
+      "T3": "{\"id\":\"T3\",\"status\":\"shipped\",\"evidence\":\"Final status — blocked.\",\"evidence\":\"ok\"}"
+    }
+  }
+}

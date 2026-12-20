@@ -1,0 +1,20 @@
+{
+  "name": "maven",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Maven: pay for the work your agent accepts. Record-level acceptance over a Stellar payment channel.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test \"packages/*/test/*.test.ts\" \"scripts/test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "demo:repair": "node --disable-warning=ExperimentalWarning scripts/demo.ts repair",
+    "demo:happy": "node --disable-warning=ExperimentalWarning scripts/demo.ts happy",
+    "demo:junk": "node --disable-warning=ExperimentalWarning scripts/demo.ts junk",
+    "demo:guard": "node --disable-warning=ExperimentalWarning scripts/demo.ts guard",
+    "verify": "node --disable-warning=ExperimentalWarning scripts/verify.ts",
+    "replay": "node --disable-warning=ExperimentalWarning scripts/replay.ts"
+  },
+  "devDependencies": {}
+}

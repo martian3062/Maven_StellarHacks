@@ -1,0 +1,2 @@
+Expected to ship Wednesday. Smoke tests passed.
+Final status — shipped.
