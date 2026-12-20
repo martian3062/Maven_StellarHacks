@@ -2,7 +2,7 @@
 
 Maven is an inference gateway for agents that turn documents into structured records. The agent agrees on a price and a set of checks, funds a payment channel, and then authorizes output charges **one accepted record at a time**. When a record fails, Maven keeps the accepted work and retries only the missing record. Every bill can be replayed and verified. See the PRD (`Maven_PRD_v2.pdf`, §§1–12).
 
-> **Status: offline P0 core.** Generation and the payment channel are **mocked** and labeled that way in every manifest. Stellar testnet, the Soroban registry, MPP and the watcher are not built yet (see *Not done yet*).
+> **Status:** the offline P0 core runs with a **mock** channel and mock generation, labeled in every manifest. On **Stellar testnet** the vendored one-way channel and factory are deployed, along with an mUSD SEP-41 token. A real channel has opened, taken two exact commitments, closed and reconciled (`npm run testnet:smoke`). The full job flow is not yet wired to testnet.
 
 ## Run it (Node ≥ 24, no dependencies)
 
@@ -14,6 +14,15 @@ npm run verify -- runs/repair.json   # independent checks; exit 1 on any mismatc
 npm run replay -- runs/repair.json   # same attempts under stop / Maven / meter-all / batch-retry
 npm run demo:happy | demo:junk | demo:guard
 ```
+
+## Testnet (Stellar CLI ≥ 30, Rust with `wasm32v1-none`)
+
+```sh
+npm run setup          # keys + friendbot, mUSD issue + SAC, build/upload channel WASM, deploy factory → .maven/testnet.json
+npm run testnet:smoke  # open via factory (6,400), sign 1,200 and 1,840, close, reconcile balances → runs/testnet-smoke.json
+```
+
+The first recorded smoke run: open `a20e791f…`, close `ad70e50f…`; provider +1,840, funder refund 4,560. The payer computes the commitment bytes locally (XDR map of `amount`, `channel`, `domain`=`chancmmt`, `network`) and refuses to sign unless they equal the contract's `prepare_commitment`. This is the **direct Stellar channel** path from PRD §5. `@stellar/mpp` 0.7.1 documents no veto hook before signing (`onProgress` only notifies), so Maven makes no MPP compatibility claims yet.
 
 ## What works
 
@@ -41,7 +50,7 @@ scripts             demo / verify / replay CLIs, e2e tests
 
 ## Not done yet (honest list)
 
-- **Stellar testnet channel + MPP**: `MockChannel` stands in for the one-way channel. Rust, `stellar` CLI and the MPP client are not installed on this machine yet. If MPP can't do the pre-sign check, fall back to the "direct Stellar channel" path (PRD §5).
+- **Testnet job flow**: the gateway and SDK still settle on `MockChannel`. Next step: swap in the Soroban channel (open via factory, commitments over `prepare_commitment` bytes, provider close) behind the same interface.
 - `contracts/maven_registry` (Soroban): not started. Receipts are labeled *unanchored*.
 - Independent watcher, the dead-man / funder-recovery demo (`demo:deadman`), `npm run setup`.
 - `packages/decide` (Gemini Decision 2, shadow mode) and `packages/meter` (React view).

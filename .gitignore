@@ -6,3 +6,4 @@ runs/
 .env
 .env.*
 .nodeterm/
+contracts/vendor/one-way-channel/
